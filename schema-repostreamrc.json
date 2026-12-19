@@ -30,24 +30,22 @@
             ],
             "type": "object"
           },
+          "propertyNames": {
+            "type": "string"
+          },
           "type": "object"
         },
         "guildId": {
           "type": "string"
         },
         "orgColor": {
+          "pattern": "^#(?:[\\da-fA-F]{3,4}|[\\da-fA-F]{6}|[\\da-fA-F]{8})$",
           "type": "string"
         },
         "orgConfigs": {
           "additionalProperties": {
             "additionalProperties": false,
             "properties": {
-              "categoryId": {
-                "type": "string"
-              },
-              "guildId": {
-                "type": "string"
-              },
               "ignoreRepositories": {
                 "items": {
                   "type": "string"
@@ -55,50 +53,15 @@
                 "type": "array"
               },
               "orgColor": {
+                "pattern": "^#(?:[\\da-fA-F]{3,4}|[\\da-fA-F]{6}|[\\da-fA-F]{8})$",
                 "type": "string"
-              },
-              "sendTo": {
-                "anyOf": [
-                  {
-                    "additionalProperties": false,
-                    "properties": {
-                      "forumId": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "forumId"
-                    ],
-                    "type": "object"
-                  },
-                  {
-                    "additionalProperties": false,
-                    "properties": {
-                      "categoryId": {
-                        "anyOf": [
-                          {
-                            "type": "string"
-                          },
-                          {
-                            "type": "null"
-                          }
-                        ]
-                      },
-                      "guildId": {
-                        "type": "string"
-                      }
-                    },
-                    "required": [
-                      "guildId",
-                      "categoryId"
-                    ],
-                    "type": "object"
-                  }
-                ]
               }
             },
             "required": [],
             "type": "object"
+          },
+          "propertyNames": {
+            "type": "string"
           },
           "type": "object"
         }
