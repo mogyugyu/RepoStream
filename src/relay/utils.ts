@@ -48,7 +48,7 @@ export const githubToMention = ({
 };
 
 export function makeAuthorField(
-	user: components["schemas"]["simple-user-webhooks"] | undefined,
+	user: components["schemas"]["simple-user"] | undefined,
 ): Pick<APIEmbed, "author"> | undefined {
 	return user
 		? {
