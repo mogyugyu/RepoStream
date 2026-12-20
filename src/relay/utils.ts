@@ -34,7 +34,10 @@ export const isIgnored = (
 export const githubToMention = ({
 	id,
 	login,
-}: { id: number; login: string }) => {
+}: {
+	id: number;
+	login: string;
+}) => {
 	const developers = config.developers;
 	const lookup =
 		developers === undefined
@@ -51,7 +54,6 @@ export function makeAuthorField(
 		? {
 				author: {
 					name: user.login,
-					// biome-ignore lint/style/useNamingConvention: <explanation>
 					icon_url: user.avatar_url,
 					url: user.html_url,
 				},
@@ -94,7 +96,6 @@ export function parseGitHubMarkdown(
 
 	// Remove dependabot/renovate badge here
 	// Code was copied from remark-strip-badges
-	// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: <explanation>
 	visit(preParsed, (node, index, parent) => {
 		const define = definitions(node);
 		let remove = false;
@@ -134,7 +135,6 @@ export function parseGitHubMarkdown(
 
 				// If the remaining tail is a text.
 				while (tail && tail.type === "text") {
-					// biome-ignore lint/style/noParameterAssign:
 					index--;
 
 					// Remove trailing tabs and spaces.
@@ -156,7 +156,6 @@ export function parseGitHubMarkdown(
 	// Change task list behavior, task list will not be rendered as a list
 	visit(preParsed, "list", (node) => {
 		const replace = node.children
-			// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: <explanation>
 			.flatMap((child) => {
 				if (child.checked === null || child.checked === undefined) {
 					return null;
@@ -269,7 +268,6 @@ export function parseGitHubMarkdown(
 			.use(remarkParse)
 			.parse(cleanBlockQuote)
 			.children.flatMap((c, i, a) => {
-				// biome-ignore lint/performance/noDelete: <explanation>
 				delete c.position;
 				const newLine = { type: "text", value: "\n" };
 				const arr = [c];

@@ -14,7 +14,9 @@ import { forumCollection } from "./caches.ts";
 
 const getOrCreateForum = async ({
 	name,
-}: { name: string }): Promise<APIGuildForumChannel> => {
+}: {
+	name: string;
+}): Promise<APIGuildForumChannel> => {
 	const channels = await client.api.guilds.getChannels(config.guildId);
 	const channel =
 		config.categoryId == null
@@ -37,13 +39,9 @@ const getOrCreateForum = async ({
 		name: name,
 		type: ChannelType.GuildForum,
 		topic: `https://github.com/${name}`,
-		// biome-ignore lint/style/useNamingConvention: <explanation>
 		parent_id: config.categoryId,
-		// biome-ignore lint/style/useNamingConvention: <explanation>
 		default_auto_archive_duration: ThreadAutoArchiveDuration.OneWeek,
-		// biome-ignore lint/style/useNamingConvention: <explanation>
 		default_sort_order: SortOrderType.LatestActivity,
-		// biome-ignore lint/style/useNamingConvention: <explanation>
 		default_forum_layout: ForumLayoutType.ListView,
 	})) as APIGuildForumChannel;
 };
@@ -58,7 +56,9 @@ export const memoizedGetOrCreateForum = moize.infinite(getOrCreateForum, {
  */
 const getPosts = async ({
 	ownerName,
-}: { ownerName: string }): Promise<{
+}: {
+	ownerName: string;
+}): Promise<{
 	forum: APIGuildForumChannel;
 	posts: APIThreadChannel[];
 }> => {

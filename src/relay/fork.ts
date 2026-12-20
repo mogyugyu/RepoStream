@@ -5,7 +5,9 @@ import { isIgnored, makeAuthorField } from "./utils.ts";
 
 export async function relayForkEvent({
 	payload: { repository, forkee, sender },
-}: { payload: WebhookFork }) {
+}: {
+	payload: WebhookFork;
+}) {
 	if (isIgnored(repository)) {
 		return;
 	}
