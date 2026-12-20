@@ -20,7 +20,6 @@ import {
 } from "../utils.ts";
 import { modifyRenovateComment, removeDependabotFooter } from "./utils.ts";
 
-// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: <explanation>
 export async function relayPrOpenAndCloseEvent({
 	payload: { repository, sender, pull_request, action },
 }: {

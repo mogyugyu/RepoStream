@@ -17,10 +17,10 @@ export function toAssigneesField(
 	};
 }
 
-export function toMilestoneField(
-	// biome-ignore lint/style/useNamingConvention: <explanation>
-	milestone: { title: string; html_url: string },
-): APIEmbedField {
+export function toMilestoneField(milestone: {
+	title: string;
+	html_url: string;
+}): APIEmbedField {
 	return {
 		name: "Milestone",
 		value: `[${milestone.title}](${milestone.html_url})`,

@@ -6,7 +6,7 @@ import {
 } from "@discordjs/core";
 import { REST } from "@discordjs/rest";
 import { WebSocketManager } from "@discordjs/ws";
-import { Webhooks, createNodeMiddleware } from "@octokit/webhooks";
+import { createNodeMiddleware, Webhooks } from "@octokit/webhooks";
 import { AsyncQueue } from "@sapphire/async-queue";
 import { parse as tomlParse } from "smol-toml";
 import {

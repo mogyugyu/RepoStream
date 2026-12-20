@@ -1,7 +1,7 @@
 import {
-	type InferOutput,
 	array,
 	hexColor,
+	type InferOutput,
 	nullable,
 	number,
 	optional,
