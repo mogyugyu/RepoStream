@@ -1,3 +1,7 @@
 {
-	"recommendations": ["tamasfe.even-better-toml", "editorconfig.editorconfig"]
+	"recommendations": [
+		"tamasfe.even-better-toml",
+		"editorconfig.editorconfig",
+		"TypeScriptTeam.native-preview"
+	]
 }
