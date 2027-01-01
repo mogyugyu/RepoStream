@@ -16,7 +16,7 @@
 		"@discordjs/rest": "2.6.3",
 		"@discordjs/ws": "2.0.4",
 		"@octokit/webhooks": "14.2.0",
-		"@sapphire/async-queue": "1.5.5",
+		"@sapphire/async-queue": "2.0.0",
 		"convict": "6.2.5",
 		"mdast-util-definitions": "6.0.0",
 		"moize": "6.1.7",
